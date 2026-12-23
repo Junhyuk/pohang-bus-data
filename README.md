@@ -41,6 +41,7 @@
 
 수집기는 `getRouteNoList`와 `getRouteAcctoThrghSttnList`를 페이지 끝까지 읽고 `getRouteInfoIem`에서 운행 정보를 보완합니다. 노선별 경유 목록이 한 페이지 안에 들어가면 전체 호출 수는 노선 목록 페이지 수와 노선 수의 두 배를 더한 값입니다. 추가 페이지와 재시도는 별도로 계산합니다.
 
+- ARM64 실행기 배정 지연으로 `smoke`와 `publish`는 [GitHub 호스팅 실행기](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) `macos-15-intel`을 사용합니다. macOS 15 Intel 지원 종료 전에 대체 실행기를 검토합니다.
 - HTTPS 요청을 순차 실행하며 최소 0.5초 간격을 둡니다. HTTP 429에는 `Retry-After`를 반영하고 60초를 넘으면 중단합니다. TAGO 99는 최대 4회 재시도합니다. 한 실행의 총 재시도 한도는 32회입니다.
 - 페이지 누락, 식별자 오류, 중복 순번, 비정상적인 감소가 있으면 갱신을 중단합니다. 기존 노선 중 80% 미만만 남거나 전체 경유 건수가 80% 미만, 공통 노선의 경유 건수가 기존의 50% 미만이면 원자료를 확인합니다.
 - 릴리스 태그와 파일은 덮어쓰지 않습니다. [GitHub의 릴리스 변경 방지 설정](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)을 켜면 GitHub에서도 게시된 태그와 파일을 보호합니다. 새 릴리스를 다시 다운로드해 검증한 뒤에만 `latest.json`을 갱신합니다. 중간 실패 시 기존 포인터를 유지합니다. 이미 올린 동일 태그는 파일을 재검증한 경우에만 사용할 수 있습니다.
