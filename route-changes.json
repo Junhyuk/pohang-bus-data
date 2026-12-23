@@ -1,0 +1,1388 @@
+{
+  "schema_version": 1,
+  "previous_tag": "v20261223-101553",
+  "previous_verified_at": 1798023629,
+  "tag": "v20261223-101553",
+  "verified_at": 1798025638,
+  "summary": {
+    "initial": 0,
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "unchanged": 196
+  },
+  "routes": [
+    {
+      "route_id": "PHB350000365",
+      "number": "110",
+      "status": "unchanged",
+      "previous_stop_count": 53,
+      "stop_count": 53
+    },
+    {
+      "route_id": "PHB350000364",
+      "number": "111",
+      "status": "unchanged",
+      "previous_stop_count": 63,
+      "stop_count": 63
+    },
+    {
+      "route_id": "PHB350000031",
+      "number": "120",
+      "status": "unchanged",
+      "previous_stop_count": 71,
+      "stop_count": 71
+    },
+    {
+      "route_id": "PHB350000028",
+      "number": "121",
+      "status": "unchanged",
+      "previous_stop_count": 70,
+      "stop_count": 70
+    },
+    {
+      "route_id": "PHB350000366",
+      "number": "130",
+      "status": "unchanged",
+      "previous_stop_count": 98,
+      "stop_count": 98
+    },
+    {
+      "route_id": "PHB350000367",
+      "number": "130",
+      "status": "unchanged",
+      "previous_stop_count": 94,
+      "stop_count": 94
+    },
+    {
+      "route_id": "PHB350000368",
+      "number": "131",
+      "status": "unchanged",
+      "previous_stop_count": 97,
+      "stop_count": 97
+    },
+    {
+      "route_id": "PHB350000369",
+      "number": "131",
+      "status": "unchanged",
+      "previous_stop_count": 91,
+      "stop_count": 91
+    },
+    {
+      "route_id": "PHB350000564",
+      "number": "580",
+      "status": "unchanged",
+      "previous_stop_count": 61,
+      "stop_count": 61
+    },
+    {
+      "route_id": "PHB350000566",
+      "number": "580",
+      "status": "unchanged",
+      "previous_stop_count": 75,
+      "stop_count": 75
+    },
+    {
+      "route_id": "PHB350000567",
+      "number": "580",
+      "status": "unchanged",
+      "previous_stop_count": 48,
+      "stop_count": 48
+    },
+    {
+      "route_id": "PHB350000569",
+      "number": "580",
+      "status": "unchanged",
+      "previous_stop_count": 32,
+      "stop_count": 32
+    },
+    {
+      "route_id": "PHB350000570",
+      "number": "580",
+      "status": "unchanged",
+      "previous_stop_count": 19,
+      "stop_count": 19
+    },
+    {
+      "route_id": "PHB350000571",
+      "number": "580",
+      "status": "unchanged",
+      "previous_stop_count": 45,
+      "stop_count": 45
+    },
+    {
+      "route_id": "PHB350000578",
+      "number": "770",
+      "status": "unchanged",
+      "previous_stop_count": 106,
+      "stop_count": 106
+    },
+    {
+      "route_id": "PHB350000579",
+      "number": "770",
+      "status": "unchanged",
+      "previous_stop_count": 83,
+      "stop_count": 83
+    },
+    {
+      "route_id": "PHB350000580",
+      "number": "770",
+      "status": "unchanged",
+      "previous_stop_count": 99,
+      "stop_count": 99
+    },
+    {
+      "route_id": "PHB350000581",
+      "number": "770",
+      "status": "unchanged",
+      "previous_stop_count": 100,
+      "stop_count": 100
+    },
+    {
+      "route_id": "PHB350000572",
+      "number": "771",
+      "status": "unchanged",
+      "previous_stop_count": 83,
+      "stop_count": 83
+    },
+    {
+      "route_id": "PHB350000574",
+      "number": "771",
+      "status": "unchanged",
+      "previous_stop_count": 66,
+      "stop_count": 66
+    },
+    {
+      "route_id": "PHB350000575",
+      "number": "771",
+      "status": "unchanged",
+      "previous_stop_count": 24,
+      "stop_count": 24
+    },
+    {
+      "route_id": "PHB350000576",
+      "number": "771",
+      "status": "unchanged",
+      "previous_stop_count": 23,
+      "stop_count": 23
+    },
+    {
+      "route_id": "PHB350000577",
+      "number": "771",
+      "status": "unchanged",
+      "previous_stop_count": 47,
+      "stop_count": 47
+    },
+    {
+      "route_id": "PHB350000590",
+      "number": "800",
+      "status": "unchanged",
+      "previous_stop_count": 88,
+      "stop_count": 88
+    },
+    {
+      "route_id": "PHB350000599",
+      "number": "800",
+      "status": "unchanged",
+      "previous_stop_count": 119,
+      "stop_count": 119
+    },
+    {
+      "route_id": "PHB350000600",
+      "number": "800",
+      "status": "unchanged",
+      "previous_stop_count": 116,
+      "stop_count": 116
+    },
+    {
+      "route_id": "PHB350000601",
+      "number": "800",
+      "status": "unchanged",
+      "previous_stop_count": 145,
+      "stop_count": 145
+    },
+    {
+      "route_id": "PHB350000602",
+      "number": "800",
+      "status": "unchanged",
+      "previous_stop_count": 148,
+      "stop_count": 148
+    },
+    {
+      "route_id": "PHB350000229",
+      "number": "206(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 109,
+      "stop_count": 109
+    },
+    {
+      "route_id": "PHB350000230",
+      "number": "206(기본-자명경유)",
+      "status": "unchanged",
+      "previous_stop_count": 117,
+      "stop_count": 117
+    },
+    {
+      "route_id": "PHB350000231",
+      "number": "207(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 92,
+      "stop_count": 92
+    },
+    {
+      "route_id": "PHB350000228",
+      "number": "209(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 105,
+      "stop_count": 105
+    },
+    {
+      "route_id": "PHB350000232",
+      "number": "216(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 105,
+      "stop_count": 105
+    },
+    {
+      "route_id": "PHB350000603",
+      "number": "219(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 72,
+      "stop_count": 72
+    },
+    {
+      "route_id": "PHB350000300",
+      "number": "219(행복주택경유)",
+      "status": "unchanged",
+      "previous_stop_count": 74,
+      "stop_count": 74
+    },
+    {
+      "route_id": "PHB350000389",
+      "number": "302(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 150,
+      "stop_count": 150
+    },
+    {
+      "route_id": "PHB350000360",
+      "number": "305(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 133,
+      "stop_count": 133
+    },
+    {
+      "route_id": "PHB350000235",
+      "number": "306(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 132,
+      "stop_count": 132
+    },
+    {
+      "route_id": "PHB350000236",
+      "number": "308(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 153,
+      "stop_count": 153
+    },
+    {
+      "route_id": "PHB350000239",
+      "number": "600(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 88,
+      "stop_count": 88
+    },
+    {
+      "route_id": "PHB350000238",
+      "number": "600(기본-산대)",
+      "status": "unchanged",
+      "previous_stop_count": 116,
+      "stop_count": 116
+    },
+    {
+      "route_id": "PHB350000240",
+      "number": "700(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 101,
+      "stop_count": 101
+    },
+    {
+      "route_id": "PHB350000381",
+      "number": "800(기본-감포)",
+      "status": "unchanged",
+      "previous_stop_count": 150,
+      "stop_count": 150
+    },
+    {
+      "route_id": "PHB350000382",
+      "number": "800(기본-척사경유)",
+      "status": "unchanged",
+      "previous_stop_count": 153,
+      "stop_count": 153
+    },
+    {
+      "route_id": "PHB350000243",
+      "number": "900(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 130,
+      "stop_count": 130
+    },
+    {
+      "route_id": "PHB350000363",
+      "number": "900(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 124,
+      "stop_count": 124
+    },
+    {
+      "route_id": "PHB350000313",
+      "number": "5000(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 128,
+      "stop_count": 128
+    },
+    {
+      "route_id": "PHB350000316",
+      "number": "5000(기본-하송1리경유)",
+      "status": "unchanged",
+      "previous_stop_count": 135,
+      "stop_count": 135
+    },
+    {
+      "route_id": "PHB350000384",
+      "number": "9000(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 161,
+      "stop_count": 161
+    },
+    {
+      "route_id": "PHB350000392",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 23,
+      "stop_count": 23
+    },
+    {
+      "route_id": "PHB350000394",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 9,
+      "stop_count": 9
+    },
+    {
+      "route_id": "PHB350000395",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 27,
+      "stop_count": 27
+    },
+    {
+      "route_id": "PHB350000396",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 33,
+      "stop_count": 33
+    },
+    {
+      "route_id": "PHB350000397",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 30,
+      "stop_count": 30
+    },
+    {
+      "route_id": "PHB350000398",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 28,
+      "stop_count": 28
+    },
+    {
+      "route_id": "PHB350000399",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 34,
+      "stop_count": 34
+    },
+    {
+      "route_id": "PHB350000400",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 28,
+      "stop_count": 28
+    },
+    {
+      "route_id": "PHB350000401",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 32,
+      "stop_count": 32
+    },
+    {
+      "route_id": "PHB350000402",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 31,
+      "stop_count": 31
+    },
+    {
+      "route_id": "PHB350000410",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 27,
+      "stop_count": 27
+    },
+    {
+      "route_id": "PHB350000411",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 29,
+      "stop_count": 29
+    },
+    {
+      "route_id": "PHB350000413",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 32,
+      "stop_count": 32
+    },
+    {
+      "route_id": "PHB350000415",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 28,
+      "stop_count": 28
+    },
+    {
+      "route_id": "PHB350000416",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 30,
+      "stop_count": 30
+    },
+    {
+      "route_id": "PHB350000417",
+      "number": "구룡포",
+      "status": "unchanged",
+      "previous_stop_count": 35,
+      "stop_count": 35
+    },
+    {
+      "route_id": "PHB350000438",
+      "number": "기계",
+      "status": "unchanged",
+      "previous_stop_count": 39,
+      "stop_count": 39
+    },
+    {
+      "route_id": "PHB350000439",
+      "number": "기계",
+      "status": "unchanged",
+      "previous_stop_count": 48,
+      "stop_count": 48
+    },
+    {
+      "route_id": "PHB350000440",
+      "number": "기계",
+      "status": "unchanged",
+      "previous_stop_count": 27,
+      "stop_count": 27
+    },
+    {
+      "route_id": "PHB350000441",
+      "number": "기계",
+      "status": "unchanged",
+      "previous_stop_count": 33,
+      "stop_count": 33
+    },
+    {
+      "route_id": "PHB350000443",
+      "number": "기계",
+      "status": "unchanged",
+      "previous_stop_count": 10,
+      "stop_count": 10
+    },
+    {
+      "route_id": "PHB350000444",
+      "number": "기계",
+      "status": "unchanged",
+      "previous_stop_count": 10,
+      "stop_count": 10
+    },
+    {
+      "route_id": "PHB350000445",
+      "number": "기계",
+      "status": "unchanged",
+      "previous_stop_count": 10,
+      "stop_count": 10
+    },
+    {
+      "route_id": "PHB350000447",
+      "number": "기계",
+      "status": "unchanged",
+      "previous_stop_count": 12,
+      "stop_count": 12
+    },
+    {
+      "route_id": "PHB350000450",
+      "number": "기계",
+      "status": "unchanged",
+      "previous_stop_count": 30,
+      "stop_count": 30
+    },
+    {
+      "route_id": "PHB350000452",
+      "number": "기계",
+      "status": "unchanged",
+      "previous_stop_count": 12,
+      "stop_count": 12
+    },
+    {
+      "route_id": "PHB350000454",
+      "number": "기계",
+      "status": "unchanged",
+      "previous_stop_count": 71,
+      "stop_count": 71
+    },
+    {
+      "route_id": "PHB350000456",
+      "number": "기계",
+      "status": "unchanged",
+      "previous_stop_count": 76,
+      "stop_count": 76
+    },
+    {
+      "route_id": "PHB350000457",
+      "number": "기계",
+      "status": "unchanged",
+      "previous_stop_count": 58,
+      "stop_count": 58
+    },
+    {
+      "route_id": "PHB350000613",
+      "number": "기계(희망)",
+      "status": "unchanged",
+      "previous_stop_count": 20,
+      "stop_count": 20
+    },
+    {
+      "route_id": "PHB350000614",
+      "number": "기계(희망)",
+      "status": "unchanged",
+      "previous_stop_count": 44,
+      "stop_count": 44
+    },
+    {
+      "route_id": "PHB350000615",
+      "number": "기계(희망)",
+      "status": "unchanged",
+      "previous_stop_count": 48,
+      "stop_count": 48
+    },
+    {
+      "route_id": "PHB350000616",
+      "number": "기계(희망)",
+      "status": "unchanged",
+      "previous_stop_count": 37,
+      "stop_count": 37
+    },
+    {
+      "route_id": "PHB350000617",
+      "number": "기계(희망)",
+      "status": "unchanged",
+      "previous_stop_count": 4,
+      "stop_count": 4
+    },
+    {
+      "route_id": "PHB350000618",
+      "number": "기계(희망)",
+      "status": "unchanged",
+      "previous_stop_count": 37,
+      "stop_count": 37
+    },
+    {
+      "route_id": "PHB350000462",
+      "number": "대송",
+      "status": "unchanged",
+      "previous_stop_count": 24,
+      "stop_count": 24
+    },
+    {
+      "route_id": "PHB350000463",
+      "number": "대송",
+      "status": "unchanged",
+      "previous_stop_count": 60,
+      "stop_count": 60
+    },
+    {
+      "route_id": "PHB350000464",
+      "number": "대송",
+      "status": "unchanged",
+      "previous_stop_count": 68,
+      "stop_count": 68
+    },
+    {
+      "route_id": "PHB350000465",
+      "number": "대송",
+      "status": "unchanged",
+      "previous_stop_count": 48,
+      "stop_count": 48
+    },
+    {
+      "route_id": "PHB350000468",
+      "number": "대송",
+      "status": "unchanged",
+      "previous_stop_count": 57,
+      "stop_count": 57
+    },
+    {
+      "route_id": "PHB350000469",
+      "number": "대송",
+      "status": "unchanged",
+      "previous_stop_count": 72,
+      "stop_count": 72
+    },
+    {
+      "route_id": "PHB350000583",
+      "number": "대송",
+      "status": "unchanged",
+      "previous_stop_count": 30,
+      "stop_count": 30
+    },
+    {
+      "route_id": "PHB350000584",
+      "number": "대송",
+      "status": "unchanged",
+      "previous_stop_count": 41,
+      "stop_count": 41
+    },
+    {
+      "route_id": "PHB350000585",
+      "number": "대송",
+      "status": "unchanged",
+      "previous_stop_count": 66,
+      "stop_count": 66
+    },
+    {
+      "route_id": "PHB350000459",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 21,
+      "stop_count": 21
+    },
+    {
+      "route_id": "PHB350000460",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 21,
+      "stop_count": 21
+    },
+    {
+      "route_id": "PHB350000466",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 69,
+      "stop_count": 69
+    },
+    {
+      "route_id": "PHB350000473",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 35,
+      "stop_count": 35
+    },
+    {
+      "route_id": "PHB350000475",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 55,
+      "stop_count": 55
+    },
+    {
+      "route_id": "PHB350000477",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 63,
+      "stop_count": 63
+    },
+    {
+      "route_id": "PHB350000478",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 59,
+      "stop_count": 59
+    },
+    {
+      "route_id": "PHB350000479",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 59,
+      "stop_count": 59
+    },
+    {
+      "route_id": "PHB350000480",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 62,
+      "stop_count": 62
+    },
+    {
+      "route_id": "PHB350000482",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 62,
+      "stop_count": 62
+    },
+    {
+      "route_id": "PHB350000485",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 21,
+      "stop_count": 21
+    },
+    {
+      "route_id": "PHB350000486",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 65,
+      "stop_count": 65
+    },
+    {
+      "route_id": "PHB350000592",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 86,
+      "stop_count": 86
+    },
+    {
+      "route_id": "PHB350000593",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 109,
+      "stop_count": 109
+    },
+    {
+      "route_id": "PHB350000594",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 109,
+      "stop_count": 109
+    },
+    {
+      "route_id": "PHB350000596",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 112,
+      "stop_count": 112
+    },
+    {
+      "route_id": "PHB350000619",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 59,
+      "stop_count": 59
+    },
+    {
+      "route_id": "PHB350000620",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 59,
+      "stop_count": 59
+    },
+    {
+      "route_id": "PHB350000621",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 59,
+      "stop_count": 59
+    },
+    {
+      "route_id": "PHB350000622",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 58,
+      "stop_count": 58
+    },
+    {
+      "route_id": "PHB350000623",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 58,
+      "stop_count": 58
+    },
+    {
+      "route_id": "PHB350000624",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 62,
+      "stop_count": 62
+    },
+    {
+      "route_id": "PHB350000625",
+      "number": "동해",
+      "status": "unchanged",
+      "previous_stop_count": 64,
+      "stop_count": 64
+    },
+    {
+      "route_id": "PHB350000430",
+      "number": "송라",
+      "status": "unchanged",
+      "previous_stop_count": 7,
+      "stop_count": 7
+    },
+    {
+      "route_id": "PHB350000431",
+      "number": "송라",
+      "status": "unchanged",
+      "previous_stop_count": 8,
+      "stop_count": 8
+    },
+    {
+      "route_id": "PHB350000432",
+      "number": "송라",
+      "status": "unchanged",
+      "previous_stop_count": 10,
+      "stop_count": 10
+    },
+    {
+      "route_id": "PHB350000433",
+      "number": "송라",
+      "status": "unchanged",
+      "previous_stop_count": 15,
+      "stop_count": 15
+    },
+    {
+      "route_id": "PHB350000435",
+      "number": "송라",
+      "status": "unchanged",
+      "previous_stop_count": 28,
+      "stop_count": 28
+    },
+    {
+      "route_id": "PHB350000436",
+      "number": "송라",
+      "status": "unchanged",
+      "previous_stop_count": 22,
+      "stop_count": 22
+    },
+    {
+      "route_id": "PHB350000437",
+      "number": "송라",
+      "status": "unchanged",
+      "previous_stop_count": 11,
+      "stop_count": 11
+    },
+    {
+      "route_id": "PHB350000508",
+      "number": "신광",
+      "status": "unchanged",
+      "previous_stop_count": 23,
+      "stop_count": 23
+    },
+    {
+      "route_id": "PHB350000512",
+      "number": "신광",
+      "status": "unchanged",
+      "previous_stop_count": 28,
+      "stop_count": 28
+    },
+    {
+      "route_id": "PHB350000514",
+      "number": "신광",
+      "status": "unchanged",
+      "previous_stop_count": 28,
+      "stop_count": 28
+    },
+    {
+      "route_id": "PHB350000515",
+      "number": "신광",
+      "status": "unchanged",
+      "previous_stop_count": 18,
+      "stop_count": 18
+    },
+    {
+      "route_id": "PHB350000517",
+      "number": "신광",
+      "status": "unchanged",
+      "previous_stop_count": 36,
+      "stop_count": 36
+    },
+    {
+      "route_id": "PHB350000518",
+      "number": "신광",
+      "status": "unchanged",
+      "previous_stop_count": 9,
+      "stop_count": 9
+    },
+    {
+      "route_id": "PHB350000521",
+      "number": "신광",
+      "status": "unchanged",
+      "previous_stop_count": 17,
+      "stop_count": 17
+    },
+    {
+      "route_id": "PHB350000522",
+      "number": "신광",
+      "status": "unchanged",
+      "previous_stop_count": 5,
+      "stop_count": 5
+    },
+    {
+      "route_id": "PHB350000523",
+      "number": "신광",
+      "status": "unchanged",
+      "previous_stop_count": 22,
+      "stop_count": 22
+    },
+    {
+      "route_id": "PHB350000525",
+      "number": "신광",
+      "status": "unchanged",
+      "previous_stop_count": 19,
+      "stop_count": 19
+    },
+    {
+      "route_id": "PHB350000527",
+      "number": "신광",
+      "status": "unchanged",
+      "previous_stop_count": 14,
+      "stop_count": 14
+    },
+    {
+      "route_id": "PHB350000529",
+      "number": "신광",
+      "status": "unchanged",
+      "previous_stop_count": 24,
+      "stop_count": 24
+    },
+    {
+      "route_id": "PHB350000530",
+      "number": "신광",
+      "status": "unchanged",
+      "previous_stop_count": 16,
+      "stop_count": 16
+    },
+    {
+      "route_id": "PHB350000597",
+      "number": "양덕",
+      "status": "unchanged",
+      "previous_stop_count": 62,
+      "stop_count": 62
+    },
+    {
+      "route_id": "PHB350000556",
+      "number": "양덕3",
+      "status": "unchanged",
+      "previous_stop_count": 42,
+      "stop_count": 42
+    },
+    {
+      "route_id": "PHB350000557",
+      "number": "양덕3",
+      "status": "unchanged",
+      "previous_stop_count": 34,
+      "stop_count": 34
+    },
+    {
+      "route_id": "PHB350000559",
+      "number": "양덕3",
+      "status": "unchanged",
+      "previous_stop_count": 51,
+      "stop_count": 51
+    },
+    {
+      "route_id": "PHB350000560",
+      "number": "양덕3",
+      "status": "unchanged",
+      "previous_stop_count": 50,
+      "stop_count": 50
+    },
+    {
+      "route_id": "PHB350000562",
+      "number": "양덕3",
+      "status": "unchanged",
+      "previous_stop_count": 13,
+      "stop_count": 13
+    },
+    {
+      "route_id": "PHB350000507",
+      "number": "연일",
+      "status": "unchanged",
+      "previous_stop_count": 69,
+      "stop_count": 69
+    },
+    {
+      "route_id": "PHB350000509",
+      "number": "연일",
+      "status": "unchanged",
+      "previous_stop_count": 66,
+      "stop_count": 66
+    },
+    {
+      "route_id": "PHB350000531",
+      "number": "연일",
+      "status": "unchanged",
+      "previous_stop_count": 60,
+      "stop_count": 60
+    },
+    {
+      "route_id": "PHB350000532",
+      "number": "연일",
+      "status": "unchanged",
+      "previous_stop_count": 32,
+      "stop_count": 32
+    },
+    {
+      "route_id": "PHB350000534",
+      "number": "오천",
+      "status": "unchanged",
+      "previous_stop_count": 20,
+      "stop_count": 20
+    },
+    {
+      "route_id": "PHB350000535",
+      "number": "오천",
+      "status": "unchanged",
+      "previous_stop_count": 28,
+      "stop_count": 28
+    },
+    {
+      "route_id": "PHB350000536",
+      "number": "오천",
+      "status": "unchanged",
+      "previous_stop_count": 20,
+      "stop_count": 20
+    },
+    {
+      "route_id": "PHB350000537",
+      "number": "오천",
+      "status": "unchanged",
+      "previous_stop_count": 19,
+      "stop_count": 19
+    },
+    {
+      "route_id": "PHB350000538",
+      "number": "오천",
+      "status": "unchanged",
+      "previous_stop_count": 11,
+      "stop_count": 11
+    },
+    {
+      "route_id": "PHB350000540",
+      "number": "오천",
+      "status": "unchanged",
+      "previous_stop_count": 57,
+      "stop_count": 57
+    },
+    {
+      "route_id": "PHB350000543",
+      "number": "오천",
+      "status": "unchanged",
+      "previous_stop_count": 29,
+      "stop_count": 29
+    },
+    {
+      "route_id": "PHB350000544",
+      "number": "오천",
+      "status": "unchanged",
+      "previous_stop_count": 27,
+      "stop_count": 27
+    },
+    {
+      "route_id": "PHB350000545",
+      "number": "오천",
+      "status": "unchanged",
+      "previous_stop_count": 11,
+      "stop_count": 11
+    },
+    {
+      "route_id": "PHB350000546",
+      "number": "오천",
+      "status": "unchanged",
+      "previous_stop_count": 9,
+      "stop_count": 9
+    },
+    {
+      "route_id": "PHB350000550",
+      "number": "오천",
+      "status": "unchanged",
+      "previous_stop_count": 47,
+      "stop_count": 47
+    },
+    {
+      "route_id": "PHB350000582",
+      "number": "오천",
+      "status": "unchanged",
+      "previous_stop_count": 28,
+      "stop_count": 28
+    },
+    {
+      "route_id": "PHB350000606",
+      "number": "용흥1",
+      "status": "unchanged",
+      "previous_stop_count": 24,
+      "stop_count": 24
+    },
+    {
+      "route_id": "PHB350000607",
+      "number": "용흥1",
+      "status": "unchanged",
+      "previous_stop_count": 27,
+      "stop_count": 27
+    },
+    {
+      "route_id": "PHB350000282",
+      "number": "용흥1(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 50,
+      "stop_count": 50
+    },
+    {
+      "route_id": "PHB350000563",
+      "number": "임시노선",
+      "status": "unchanged",
+      "previous_stop_count": 3,
+      "stop_count": 3
+    },
+    {
+      "route_id": "PHB350000302",
+      "number": "죽장",
+      "status": "unchanged",
+      "previous_stop_count": 2,
+      "stop_count": 2
+    },
+    {
+      "route_id": "PHB350000303",
+      "number": "죽장",
+      "status": "unchanged",
+      "previous_stop_count": 2,
+      "stop_count": 2
+    },
+    {
+      "route_id": "PHB350000304",
+      "number": "죽장(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 4,
+      "stop_count": 4
+    },
+    {
+      "route_id": "PHB350000608",
+      "number": "창포1",
+      "status": "unchanged",
+      "previous_stop_count": 11,
+      "stop_count": 11
+    },
+    {
+      "route_id": "PHB350000609",
+      "number": "창포1",
+      "status": "unchanged",
+      "previous_stop_count": 12,
+      "stop_count": 12
+    },
+    {
+      "route_id": "PHB350000281",
+      "number": "창포1(기본)",
+      "status": "unchanged",
+      "previous_stop_count": 22,
+      "stop_count": 22
+    },
+    {
+      "route_id": "PHB350000404",
+      "number": "청하",
+      "status": "unchanged",
+      "previous_stop_count": 34,
+      "stop_count": 34
+    },
+    {
+      "route_id": "PHB350000405",
+      "number": "청하",
+      "status": "unchanged",
+      "previous_stop_count": 34,
+      "stop_count": 34
+    },
+    {
+      "route_id": "PHB350000406",
+      "number": "청하",
+      "status": "unchanged",
+      "previous_stop_count": 36,
+      "stop_count": 36
+    },
+    {
+      "route_id": "PHB350000407",
+      "number": "청하",
+      "status": "unchanged",
+      "previous_stop_count": 66,
+      "stop_count": 66
+    },
+    {
+      "route_id": "PHB350000408",
+      "number": "청하",
+      "status": "unchanged",
+      "previous_stop_count": 71,
+      "stop_count": 71
+    },
+    {
+      "route_id": "PHB350000418",
+      "number": "청하",
+      "status": "unchanged",
+      "previous_stop_count": 38,
+      "stop_count": 38
+    },
+    {
+      "route_id": "PHB350000419",
+      "number": "청하",
+      "status": "unchanged",
+      "previous_stop_count": 34,
+      "stop_count": 34
+    },
+    {
+      "route_id": "PHB350000420",
+      "number": "청하",
+      "status": "unchanged",
+      "previous_stop_count": 23,
+      "stop_count": 23
+    },
+    {
+      "route_id": "PHB350000421",
+      "number": "청하",
+      "status": "unchanged",
+      "previous_stop_count": 49,
+      "stop_count": 49
+    },
+    {
+      "route_id": "PHB350000424",
+      "number": "청하",
+      "status": "unchanged",
+      "previous_stop_count": 34,
+      "stop_count": 34
+    },
+    {
+      "route_id": "PHB350000425",
+      "number": "청하",
+      "status": "unchanged",
+      "previous_stop_count": 14,
+      "stop_count": 14
+    },
+    {
+      "route_id": "PHB350000428",
+      "number": "청하",
+      "status": "unchanged",
+      "previous_stop_count": 32,
+      "stop_count": 32
+    },
+    {
+      "route_id": "PHB350000429",
+      "number": "청하",
+      "status": "unchanged",
+      "previous_stop_count": 22,
+      "stop_count": 22
+    },
+    {
+      "route_id": "PHB350000612",
+      "number": "청하",
+      "status": "unchanged",
+      "previous_stop_count": 79,
+      "stop_count": 79
+    },
+    {
+      "route_id": "PHB350000487",
+      "number": "흥해",
+      "status": "unchanged",
+      "previous_stop_count": 20,
+      "stop_count": 20
+    },
+    {
+      "route_id": "PHB350000490",
+      "number": "흥해",
+      "status": "unchanged",
+      "previous_stop_count": 24,
+      "stop_count": 24
+    },
+    {
+      "route_id": "PHB350000493",
+      "number": "흥해",
+      "status": "unchanged",
+      "previous_stop_count": 24,
+      "stop_count": 24
+    },
+    {
+      "route_id": "PHB350000495",
+      "number": "흥해",
+      "status": "unchanged",
+      "previous_stop_count": 20,
+      "stop_count": 20
+    },
+    {
+      "route_id": "PHB350000497",
+      "number": "흥해",
+      "status": "unchanged",
+      "previous_stop_count": 15,
+      "stop_count": 15
+    },
+    {
+      "route_id": "PHB350000500",
+      "number": "흥해",
+      "status": "unchanged",
+      "previous_stop_count": 17,
+      "stop_count": 17
+    },
+    {
+      "route_id": "PHB350000501",
+      "number": "흥해",
+      "status": "unchanged",
+      "previous_stop_count": 20,
+      "stop_count": 20
+    },
+    {
+      "route_id": "PHB350000502",
+      "number": "흥해",
+      "status": "unchanged",
+      "previous_stop_count": 20,
+      "stop_count": 20
+    },
+    {
+      "route_id": "PHB350000504",
+      "number": "흥해",
+      "status": "unchanged",
+      "previous_stop_count": 21,
+      "stop_count": 21
+    },
+    {
+      "route_id": "PHB350000505",
+      "number": "흥해",
+      "status": "unchanged",
+      "previous_stop_count": 29,
+      "stop_count": 29
+    },
+    {
+      "route_id": "PHB350000549",
+      "number": "흥해",
+      "status": "unchanged",
+      "previous_stop_count": 60,
+      "stop_count": 60
+    },
+    {
+      "route_id": "PHB350000551",
+      "number": "흥해",
+      "status": "unchanged",
+      "previous_stop_count": 60,
+      "stop_count": 60
+    },
+    {
+      "route_id": "PHB350000552",
+      "number": "흥해",
+      "status": "unchanged",
+      "previous_stop_count": 97,
+      "stop_count": 97
+    },
+    {
+      "route_id": "PHB350000553",
+      "number": "흥해",
+      "status": "unchanged",
+      "previous_stop_count": 73,
+      "stop_count": 73
+    }
+  ]
+}
