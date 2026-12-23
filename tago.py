@@ -230,9 +230,9 @@ def collect(fetch):
         occurrences[r.id] = stops(r.id, pages(fetch, STOPS, routeId=r.id))
         body = fetch(DETAIL, routeId=r.id)
         details = items(body)
-        if len(details) > 1 or ("totalCount" in body and integer(body, "totalCount") != len(details)):
+        if len(details) != 1 or ("totalCount" in body and integer(body, "totalCount") != 1):
             raise ProviderError("BadDetail")
-        routes.append(route(row, details[0]) if details else r)
+        routes.append(route(row, details[0]))
     data = Catalog(sorted(routes, key=sort_key), occurrences)
     validate(data)
     return data

@@ -53,18 +53,10 @@ jobs:
         with:
           python-version: '3.13'
       - name: Collect and validate the complete catalog
-        id: collect
         env:
           TAGO_SERVICE_KEY: ${{ secrets.TAGO_SERVICE_KEY }}
-        run: |
-          if [ -z "$TAGO_SERVICE_KEY" ] && [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            echo 'Scheduled collection skipped. Configure the TAGO_SERVICE_KEY repository secret.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          python3 -B delivery.py collect "$RUNNER_TEMP/candidate"
-          echo 'ready=true' >> "$GITHUB_OUTPUT"
+        run: python3 -B delivery.py collect "$RUNNER_TEMP/candidate"
       - name: Verify the baseline and publish changes
-        if: steps.collect.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           CATALOG_MODE: ${{ inputs.mode }}

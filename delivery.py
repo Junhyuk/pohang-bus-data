@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from catalog import ASSET, compare, manifest, read_manifest, read_snapshot, write_snapshot
+from changes import route_changes
 from tago import Client, ProviderError, collect
 
 ROOT = Path(__file__).resolve().parent
@@ -74,15 +75,22 @@ def release(folder, entry, commit):
         report("Creation did not complete. Checking for an existing identical release.")
 
 
-def commit_pointer(path, entry):
-    report("Committing the validated manifest")
-    temp = path.with_suffix(".tmp")
-    with temp.open("xb") as stream:
-        stream.write(manifest(entry))
-    temp.replace(path)
+def commit_pointer(path, entry, changes):
+    report("Committing the validated manifest and route comparison")
+    files = {
+        path.name: manifest(entry),
+        "route-changes.json": (json.dumps(changes, ensure_ascii=False, allow_nan=False,
+                                         indent=2) + "\n").encode(),
+    }
+    with TemporaryDirectory(dir=path.parent) as tmp:
+        for name, payload in files.items():
+            (Path(tmp) / name).write_bytes(payload)
+        for name in files:
+            (Path(tmp) / name).replace(path.parent / name)
+    run("git", "add", "--", *files)
     run("git", "-c", "user.name=github-actions[bot]", "-c",
         "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-        "commit", "--only", "-m", "Verify Pohang catalog " + entry["tag"], "--", "latest.json")
+        "commit", "--only", "-m", "Verify Pohang catalog " + entry["tag"], "--", *files)
     run("gh", "auth", "setup-git", "--hostname", "github.com", "--force")
     run("git", "push", "origin", "HEAD:refs/heads/main")
 
@@ -110,24 +118,28 @@ def publish(folder, pointer, commit, *, seed=False):
             or (previous and previous["verified_at"] >= entry["verified_at"])):
         raise ValueError("invalid or stale candidate")
     data = read_snapshot(folder / ASSET, entry)
+    baseline = None
     with TemporaryDirectory() as tmp:
         if previous:
             report("Downloading and validating the previous release")
             baseline = download(Path(tmp) / "previous", previous)
             compare(baseline, data)
-            if previous["content_sha256"] == entry["content_sha256"]:
-                if data != baseline:
-                    raise ValueError("inconsistent data")
-                commit_pointer(pointer, dict(previous, verified_at=entry["verified_at"]))
-                report("Unchanged. Updated verified_at only.")
-                return
-        report("Creating a versioned release")
-        release(folder, entry, commit)
-        report("Verifying the published asset by downloading it")
-        if download(Path(tmp) / "released", entry) != data:
-            raise ValueError("published asset mismatch")
-    commit_pointer(pointer, entry)
-    report(f"Published and verified {entry['tag']}")
+        unchanged = previous is not None and previous["content_sha256"] == entry["content_sha256"]
+        if unchanged:
+            if data != baseline:
+                raise ValueError("inconsistent data")
+            entry = dict(previous, verified_at=entry["verified_at"])
+        else:
+            report("Creating a versioned release")
+            release(folder, entry, commit)
+            report("Verifying the published asset by downloading it")
+            if download(Path(tmp) / "released", entry) != data:
+                raise ValueError("published asset mismatch")
+    changes = route_changes(baseline, data, previous, entry)
+    commit_pointer(pointer, entry, changes)
+    report("Routes — " + ", ".join(f"{k} {v}" for k, v in changes["summary"].items()))
+    report("Unchanged. Updated verified_at only in latest.json." if unchanged
+           else f"Published and verified {entry['tag']}")
 
 
 def main():

@@ -29,9 +29,19 @@
 - 첫차와 막차는 `HH:mm`입니다. 첫차와 동일한 막차 표기, 0분 배차간격, 제공되지 않은 값은 `NULL`입니다. 좌표는 위도와 경도 순서를 교정하고 포항 권역 밖의 값은 두 열 모두 `NULL`로 둡니다.
 - `content_sha256`은 정렬·검증한 논리 레코드의 SHA-256입니다. 정규화 방식과 해시 입력은 [catalog.py](catalog.py)의 `records`에서 확인할 수 있습니다.
 
+## 노선별 변경 기록
+
+예약 수집과 수동 `publish`가 성공하면 [route-changes.json](route-changes.json)에 직전 검증본과 비교한 결과를 씁니다. [이전 기록](https://github.com/Junhyuk/pohang-bus-data/commits/main/route-changes.json)은 파일의 커밋 이력에서 확인할 수 있습니다. 매번 `latest.json`과 같은 커밋으로 발행합니다. 앱에서 SQLite를 갱신할 때 비교 파일을 내려받을 필요는 없습니다.
+
+- `previous_tag`, `previous_verified_at`은 비교 기준이고 `tag`, `verified_at`은 이번 검증 결과입니다. 별도 요청으로 받은 두 JSON의 시점이 같은지 확인할 때는 태그와 검증 시각을 함께 대조합니다.
+- `summary`는 상태별 노선 수입니다. `routes`는 양쪽의 모든 `route_id`별로 번호, 이전·현재 경유 수(`previous_stop_count`, `stop_count`), 상태(`status`)를 담습니다. 최초 배포는 `initial`, 이후는 `added`, `removed`, `changed`, `unchanged`입니다. 삭제는 TAGO 목록에서 사라졌다는 뜻이며 폐선 여부는 별도로 확인해야 합니다.
+- 변경·추가·삭제된 노선은 `fields`에 번호, 이름, 기종점, 운행 시간·간격, 유형 중 달라진 값의 `before`와 `after`를 기록합니다. `stop_changes`에는 달라진 경유별 상태와 전후 위치, 순번, 정류소명, 좌표를 담습니다. 추가 경유는 `before`, 삭제 경유는 `after`가 `null`입니다.
+- 같은 정류소를 반복 경유하면 노선 내 `stop_id`별 방문 차례(`visit`, 1부터 시작)로 짝짓습니다. 공통 경유의 상대 순서가 바뀌면 `stop_order_changed`가 참이고 해당 경유의 `fields`에 `order`가 표시됩니다. TAGO 순번만 바뀌면 `sequence`로 표시합니다. 다른 정류소 삽입으로 뒤쪽 위치만 밀리면 순서 변경으로 세지 않습니다.
+- 모든 노선이 동일해도 전체 노선의 판정을 기록하고 `latest.json`에서는 `verified_at`만 갱신합니다. 수집이나 검증이 실패하면 두 파일 모두 직전 성공 시점에 머뭅니다.
+
 ## 운영
 
-[Actions](https://github.com/Junhyuk/pohang-bus-data/actions/workflows/catalog.yml)에서 매주 화요일·금요일 15시 KST에 수집과 검증을 예약합니다. 실제 실행 시각은 GitHub Actions 대기열에 따라 달라질 수 있습니다. 저장소의 Actions secret `TAGO_SERVICE_KEY`에 공공데이터포털의 디코딩 인증키를 설정합니다. 키가 없으면 예약 수집은 건너뛰고 실행 요약에 이유를 남깁니다.
+[Actions](https://github.com/Junhyuk/pohang-bus-data/actions/workflows/catalog.yml)에서 매주 화요일·금요일 15시 KST에 수집과 검증을 예약합니다. 실제 실행 시각은 GitHub Actions 대기열에 따라 달라질 수 있습니다. 저장소의 Actions secret `TAGO_SERVICE_KEY`에 공공데이터포털의 디코딩 인증키를 설정합니다. 키가 없으면 예약 및 수동 실데이터 수집 작업은 `MissingKey`로 실패합니다.
 
 | 수동 실행 모드 | 동작 |
 | --- | --- |
@@ -43,7 +53,7 @@
 
 - ARM64 실행기 배정 지연으로 `smoke`와 `publish`는 [GitHub 호스팅 실행기](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) `macos-15-intel`을 사용합니다. macOS 15 Intel 지원 종료 전에 대체 실행기를 검토합니다.
 - HTTPS 요청을 순차 실행하며 최소 0.5초 간격을 둡니다. HTTP 429에는 `Retry-After`를 반영하고 60초를 넘으면 중단합니다. TAGO 99는 최대 4회 재시도합니다. 한 실행의 총 재시도 한도는 32회입니다.
-- 페이지 누락, 식별자 오류, 중복 순번, 비정상적인 감소가 있으면 갱신을 중단합니다. 기존 노선 중 80% 미만만 남거나 전체 경유 건수가 80% 미만, 공통 노선의 경유 건수가 기존의 50% 미만이면 원자료를 확인합니다.
+- 페이지 누락, 노선별 상세 응답이 정확히 1건이 아닌 경우, 식별자 오류, 중복 순번, 비정상적인 감소가 있으면 갱신을 중단합니다. 기존 노선 중 80% 미만만 남거나 전체 경유 건수가 80% 미만, 공통 노선의 경유 건수가 기존의 50% 미만이면 원자료를 확인합니다.
 - 릴리스 태그와 파일은 덮어쓰지 않습니다. [GitHub의 릴리스 변경 방지 설정](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)을 켜면 GitHub에서도 게시된 태그와 파일을 보호합니다. 새 릴리스를 다시 다운로드해 검증한 뒤에만 `latest.json`을 갱신합니다. 중간 실패 시 기존 포인터를 유지합니다. 이미 올린 동일 태그는 파일을 재검증한 경우에만 사용할 수 있습니다.
 - 발행 작업에는 `contents: write` 권한과 `main`에 대한 GitHub Actions의 커밋 권한이 필요합니다. 인증키는 수집 단계에만 전달합니다. 원본 응답, 인증키, 요청 URL은 저장소와 로그에 남기지 않습니다.
 

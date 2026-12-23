@@ -62,6 +62,12 @@ class ProviderTests(unittest.TestCase):
             tago.route(row, {"routeid": "PHB2"})
         self.assertEqual(tago.items({"items": "", "totalCount": 0}), [])
 
+    def test_missing_detail_cannot_be_treated_as_verification(self):
+        roster = page([dict(routeid="PHB1", routeno="1")])
+        stops = page([dict(nodeid="PHB2", nodenm="정류장", nodeord=1)])
+        with self.assertRaisesRegex(tago.ProviderError, "^BadDetail$"):
+            tago.collect(Mock(side_effect=[roster, stops, {"items": "", "totalCount": 0}]))
+
     def test_schedule_normalization(self):
         for raw, expected in (("0600", "06:00"), (330, "05:30"), (223010, "22:30"),
                               (0, None), ("2460", None), (None, None)):
