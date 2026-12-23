@@ -1,0 +1,61 @@
+# 포항 버스 정적 데이터
+
+[국토교통부 (TAGO) 버스노선정보 · 공공데이터포털](https://www.data.go.kr/data/15098529/openapi.do)의 포항시 자료를 정렬하고 시간과 좌표를 정규화한 비공식 SQLite 데이터입니다. 원자료 제공 기관은 국토교통부입니다. 재사용 시 원자료의 출처와 가공 사실을 밝혀 주세요.
+
+포항시 코드 `37010`의 노선, 기점과 종점, 첫차와 막차, 평일 배차간격, 노선별 경유 정류소를 담습니다. 실시간 버스 위치나 도착 예측은 수집하지 않습니다. 운행 정보는 수집 시점의 안내 값이므로 실제 운행과 다를 수 있습니다.
+
+## 다운로드와 검증
+
+1. [latest.json](https://raw.githubusercontent.com/Junhyuk/pohang-bus-data/main/latest.json)의 `schema_version`이 1인지 확인하고 `cities.pohang`을 읽습니다. 최초 배포 전에는 `cities`가 비어 있습니다.
+2. `namespace`가 `tago`, `city_code`가 문자열 `37010`인지 확인합니다. `tag`는 UTC 시각을 나타내는 `vYYYYMMDD-HHMMSS` 형식입니다. 아래 주소의 `{tag}`를 해당 값으로 바꿉니다.
+
+   ```text
+   https://github.com/Junhyuk/pohang-bus-data/releases/download/{tag}/pohang.sqlite
+   ```
+
+3. 파일 크기 `size_bytes`와 파일 전체의 SHA-256 `sha256`을 대조합니다. SQLite `PRAGMA user_version`은 1이어야 하고 `PRAGMA quick_check`가 성공해야 합니다. `metadata`의 도시, 코드, 네임스페이스, `content_sha256`과 `route_count`, `occurrence_count`도 확인합니다. 검증 실패 시 기존 파일을 유지합니다.
+
+`changed_at`은 데이터 내용이 바뀐 수집 시각이고 `verified_at`은 마지막 정상 수집 시각입니다. 두 값은 Unix 초 단위입니다. 원자료의 실제 시행일과는 다를 수 있습니다. 동일한 내용을 다시 수집하면 이전 릴리스 파일과 태그를 유지하고 `verified_at`만 갱신합니다.
+
+## SQLite 형식
+
+| 테이블 | 열 순서 |
+| --- | --- |
+| `metadata` | `city, namespace, content_sha256, city_code` |
+| `route` | `route_index, route_id, number, name, start_name, end_name, first_time, last_time, interval_minutes, route_type, stop_count` |
+| `occurrence` | `route_id, position, variant_id, sequence, stop_id, name, latitude, longitude` |
+
+- 노선 번호가 같아도 `route_id`가 다르면 별도 노선입니다. `route_index`와 노선 내 `position`은 0부터 시작합니다. `sequence`는 TAGO의 `nodeord`, `variant_id`는 `route_id`입니다. 같은 정류소를 반복 경유하면 각 경유 기록을 모두 보존합니다.
+- 첫차와 막차는 `HH:mm`입니다. 첫차와 동일한 막차 표기, 0분 배차간격, 제공되지 않은 값은 `NULL`입니다. 좌표는 위도와 경도 순서를 교정하고 포항 권역 밖의 값은 두 열 모두 `NULL`로 둡니다.
+- `content_sha256`은 정렬·검증한 논리 레코드의 SHA-256입니다. 정규화 방식과 해시 입력은 [catalog.py](catalog.py)의 `records`에서 확인할 수 있습니다.
+
+## 운영
+
+[Actions](https://github.com/Junhyuk/pohang-bus-data/actions/workflows/catalog.yml)에서 매주 화요일·금요일 15시 KST에 수집과 검증을 예약합니다. 실제 실행 시각은 GitHub Actions 대기열에 따라 달라질 수 있습니다. 저장소의 Actions secret `TAGO_SERVICE_KEY`에 공공데이터포털의 디코딩 인증키를 설정합니다. 키가 없으면 예약 수집은 건너뛰고 실행 요약에 이유를 남깁니다.
+
+| 수동 실행 모드 | 동작 |
+| --- | --- |
+| `offline` | 기본값. 키와 네트워크 없이 단위 테스트 실행 |
+| `smoke` | 전체 실데이터 수집 및 SQLite 재검증 후 폐기 |
+| `publish` | 검증한 기존 배포본과 비교 후 변경된 경우에만 새 릴리스 생성 |
+
+수집기는 `getRouteNoList`와 `getRouteAcctoThrghSttnList`를 페이지 끝까지 읽고 `getRouteInfoIem`에서 운행 정보를 보완합니다. 노선별 경유 목록이 한 페이지 안에 들어가면 전체 호출 수는 노선 목록 페이지 수와 노선 수의 두 배를 더한 값입니다. 추가 페이지와 재시도는 별도로 계산합니다.
+
+- HTTPS 요청을 순차 실행하며 최소 0.5초 간격을 둡니다. HTTP 429에는 `Retry-After`를 반영하고 60초를 넘으면 중단합니다. TAGO 99는 최대 4회 재시도합니다. 한 실행의 총 재시도 한도는 32회입니다.
+- 페이지 누락, 식별자 오류, 중복 순번, 비정상적인 감소가 있으면 갱신을 중단합니다. 기존 노선 중 80% 미만만 남거나 전체 경유 건수가 80% 미만, 공통 노선의 경유 건수가 기존의 50% 미만이면 원자료를 확인합니다.
+- 릴리스 태그와 파일은 덮어쓰지 않습니다. [GitHub의 릴리스 변경 방지 설정](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)을 켜면 GitHub에서도 게시된 태그와 파일을 보호합니다. 새 릴리스를 다시 다운로드해 검증한 뒤에만 `latest.json`을 갱신합니다. 중간 실패 시 기존 포인터를 유지합니다. 이미 올린 동일 태그는 파일을 재검증한 경우에만 사용할 수 있습니다.
+- 발행 작업에는 `contents: write` 권한과 `main`에 대한 GitHub Actions의 커밋 권한이 필요합니다. 인증키는 수집 단계에만 전달합니다. 원본 응답, 인증키, 요청 URL은 저장소와 로그에 남기지 않습니다.
+
+## 로컬 실행
+
+Python 3.10 이상과 표준 라이브러리를 사용합니다. 다음 명령은 저장소 루트에서 실행합니다.
+
+```sh
+python3 -B -m unittest -v
+```
+
+`TAGO_SERVICE_KEY`를 환경변수로 제공한 상태에서 아래 명령을 실행하면 새 디렉터리에 검증된 두 파일을 만듭니다. 기존 경로를 덮어쓰지 않으며 로컬에서는 발행을 지원하지 않습니다.
+
+```sh
+python3 -B delivery.py collect "build/$(date -u +%Y%m%d-%H%M%S)"
+```

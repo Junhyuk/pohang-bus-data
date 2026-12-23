@@ -1,0 +1,71 @@
+name: Pohang static catalog
+"on":
+  schedule:
+    - cron: '0 6 * * 2,5' # Tuesday and Friday, 15:00 KST
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Run offline tests, validate a live collection, or publish it
+        default: offline
+        options: [offline, smoke, publish]
+
+permissions: {}
+concurrency:
+  group: pohang-catalog
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'Junhyuk/pohang-bus-data' && github.ref == 'refs/heads/main'
+    runs-on: ${{ inputs.mode == 'smoke' && 'macos-15' || 'ubuntu-24.04' }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        if: inputs.mode == 'smoke'
+        with:
+          python-version: '3.13'
+      - name: Run offline tests
+        run: python3 -B -m unittest -v
+      - name: Validate a live collection without publishing
+        if: inputs.mode == 'smoke'
+        env:
+          TAGO_SERVICE_KEY: ${{ secrets.TAGO_SERVICE_KEY }}
+        run: python3 -B delivery.py collect "$RUNNER_TEMP/candidate"
+
+  publish:
+    needs: verify
+    if: github.event_name == 'schedule' || inputs.mode == 'publish'
+    runs-on: macos-15
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Collect and validate the complete catalog
+        id: collect
+        env:
+          TAGO_SERVICE_KEY: ${{ secrets.TAGO_SERVICE_KEY }}
+        run: |
+          if [ -z "$TAGO_SERVICE_KEY" ] && [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            echo 'Scheduled collection skipped. Configure the TAGO_SERVICE_KEY repository secret.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 -B delivery.py collect "$RUNNER_TEMP/candidate"
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - name: Verify the baseline and publish changes
+        if: steps.collect.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CATALOG_MODE: ${{ inputs.mode }}
+        run: python3 -B delivery.py publish "$RUNNER_TEMP/candidate"

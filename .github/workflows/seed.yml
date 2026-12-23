@@ -1,0 +1,49 @@
+name: Publish the verified initial snapshot
+"on":
+  push:
+    branches: [seed-pohang]
+
+permissions: {}
+concurrency:
+  group: pohang-catalog
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    if: github.repository == 'Junhyuk/pohang-bus-data' && github.ref == 'refs/heads/seed-pohang' && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify the trusted main checkout
+        run: python3 -B -m unittest -v
+      - name: Extract the approved seed pair without running code from the seed branch
+        id: verify
+        run: |
+          state="$(python3 -B -c 'from pathlib import Path; from catalog import read_manifest; print(bool(read_manifest(Path("latest.json"))))')"
+          if [ "$state" = True ]; then
+            echo 'Already published. Initial seed skipped.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin refs/heads/seed-pohang
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code --quiet HEAD FETCH_HEAD -- . ':(exclude)seed/pohang.sqlite' ':(exclude)seed/latest.json'
+          mkdir "$RUNNER_TEMP/candidate"
+          git show "$GITHUB_SHA:seed/pohang.sqlite" > "$RUNNER_TEMP/candidate/pohang.sqlite"
+          git show "$GITHUB_SHA:seed/latest.json" > "$RUNNER_TEMP/candidate/latest.json"
+          cd "$RUNNER_TEMP/candidate"
+          sha256sum --check <<'SUMS'
+          e434b582502e850da6bb8b4f91a86cffcc28d9e62b9ee243725160ad5d737325  pohang.sqlite
+          4e0e3b20c4e727109b788d308d82f77a793ee6b24fa768d8f495404cd5a6350b  latest.json
+          SUMS
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - name: Revalidate, publish and verify the first release
+        if: steps.verify.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B delivery.py seed "$RUNNER_TEMP/candidate"
