@@ -94,6 +94,30 @@ class ProviderTests(unittest.TestCase):
             client(tago.ROUTES)
         self.assertEqual(client.send.call_count, 1)
 
+    def test_transient_failures_recover_on_fourth_retry(self):
+        for failure in (OSError("private"), (503, None, None)):
+            waits = []
+            client = tago.Client("test", clock=lambda: 0, sleep=waits.append)
+            success = (200, None, {"header": {"resultCode": "00"}, "body": {"ok": True}})
+            client.send = Mock(side_effect=[failure] * 4 + [success])
+            self.assertEqual(client(tago.STOPS), {"ok": True})
+            self.assertEqual(waits, [0, 2, 8, 25, 60])
+            self.assertEqual((client.requests, client.retries), (5, 4))
+
+    def test_transient_retry_limits_and_redaction(self):
+        for failure, reason, used, attempts in (
+                (OSError("private"), "Network", 0, 5),
+                ((504, None, None), "HTTPUnavailable", 0, 5),
+                (OSError("private"), "Network", 31, 2),
+                (tago.ssl.SSLError("private"), "TLS", 0, 1),
+                ((401, None, None), "HTTPRejected", 0, 1)):
+            client = tago.Client("test", clock=lambda: 0, sleep=Mock())
+            client.retries = used
+            client.send = Mock(side_effect=[failure] * 5)
+            with self.assertRaisesRegex(tago.ProviderError, f"^{reason}$"):
+                client(tago.DETAIL)
+            self.assertEqual((client.requests, client.retries), (attempts, used + attempts - 1))
+
     @patch("tago.HTTPSConnection")
     def test_tago_scope_and_redaction(self, connection):
         response = connection.return_value.getresponse.return_value.__enter__.return_value

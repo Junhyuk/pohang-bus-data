@@ -17,6 +17,7 @@ DETAIL = "getRouteInfoIem"
 PAGE_SIZE = 300
 MAX_PAGES = 20
 MAX_RETRIES = 32
+TRANSIENT_WAITS = (2, 8, 25, 60)
 
 
 class ProviderError(Exception):
@@ -76,13 +77,12 @@ class Client:
             self.sleep(max(0, self.ready - self.clock()))
             self.ready = self.clock() + 0.5
             self.requests += 1
-            waits = (1, 2)
             try:
                 status, retry, response = self.send(endpoint, params)
             except ssl.SSLError:
                 raise ProviderError("TLS") from None
             except (OSError, HTTPException):
-                reason = "Network"
+                reason, waits = "Network", TRANSIENT_WAITS
             else:
                 if status == 429:
                     delay = retry_after(retry, time.time())
@@ -90,7 +90,7 @@ class Client:
                         raise ProviderError("RateLimit")
                     reason, waits = "RateLimit", (delay, delay)
                 elif status in (408, 500, 502, 503, 504):
-                    reason = "HTTPUnavailable"
+                    reason, waits = "HTTPUnavailable", TRANSIENT_WAITS
                 elif status != 200:
                     raise ProviderError("HTTPRejected")
                 else:
@@ -105,7 +105,7 @@ class Client:
                     if code in ("99", 99):
                         reason, waits = "TAGO99", (1, 2, 15, 60)
                     elif code == "04":
-                        reason = "TAGO04"
+                        reason, waits = "TAGO04", (1, 2)
                     else:
                         raise ProviderError("TAGORejected")
             self.close()

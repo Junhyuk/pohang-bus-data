@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import delivery
 from catalog import ASSET, Route, Stop, manifest, write_snapshot
+from changes import compare_stops
 from test_catalog import sample
 
 
@@ -134,6 +135,29 @@ class DeliveryTests(unittest.TestCase):
         self.assertFalse(route["stop_order_changed"])
         self.assertEqual({(c["stop_id"], c["visit"], c["status"]) for c in route["stop_changes"]},
                          {("PHB2", 2, "removed"), ("PHB3", 1, "added")})
+
+    def test_repeat_insertion_preserves_common_order(self):
+        a = Stop("PHB1", 1, "PHB2", "가")
+        b = Stop("PHB1", 3, "PHB3", "나")
+        last = a._replace(sequence=4)
+        moved, changes = compare_stops([a, b, last], [a, a._replace(sequence=2), b,
+                                                      last._replace(sequence=5)])
+        self.assertFalse(moved)
+        added, = [c for c in changes if c["status"] == "added"]
+        self.assertEqual((added["visit"], added["after"]["position"]), (2, 1))
+        retained, = [c for c in changes if c["status"] == "changed"]
+        self.assertEqual((retained["before"]["visit"], retained["after"]["visit"]), (2, 3))
+        self.assertEqual(retained["fields"], ["sequence"])
+
+    def test_first_repeated_visit_is_removed(self):
+        a = Stop("PHB1", 1, "PHB2", "가")
+        b = Stop("PHB1", 2, "PHB3", "나")
+        last = a._replace(sequence=3)
+        moved, changes = compare_stops([a, b, last], [b, last])
+        self.assertFalse(moved)
+        change, = changes
+        self.assertEqual((change["status"], change["visit"], change["before"]["visit"]),
+                         ("removed", 1, 1))
 
     def test_same_route_number_does_not_hide_added_or_removed_route_id(self):
         previous, current = sample(), sample()
