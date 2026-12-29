@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 from catalog import ASSET, compare, manifest, read_manifest, read_snapshot, write_snapshot
 from changes import route_changes
-from tago import Client, ProviderError, collect
+from tago import CatalogUnreachable, Client, ProviderError, collect
 
 ROOT = Path(__file__).resolve().parent
 REPO = "Junhyuk/pohang-bus-data"
@@ -146,10 +146,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("collect", "publish", "seed"))
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--allow-runner-retry", action="store_true",
+                        help="Hand off a first-page transport failure to the fallback Actions job")
     args = parser.parse_args()
     key = os.environ.pop("TAGO_SERVICE_KEY", "").strip()
     if args.action == "collect":
-        prepare(args.folder, key)
+        try:
+            prepare(args.folder, key)
+        except CatalogUnreachable as exc:
+            output = os.getenv("GITHUB_OUTPUT")
+            if not args.allow_runner_retry or not output:
+                raise
+            report(f"TAGO first route page unreachable ({exc}). Retrying on a fresh runner.")
+            with open(output, "a", encoding="utf-8") as stream:
+                print("retry=true", file=stream)
         return
     seed = args.action == "seed"
     if not authorized(seed):

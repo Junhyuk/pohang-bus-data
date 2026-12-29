@@ -1,4 +1,5 @@
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,6 +7,7 @@ from subprocess import CalledProcessError
 from unittest.mock import patch
 
 import delivery
+import tago
 from catalog import ASSET, Route, Stop, manifest, write_snapshot
 from changes import compare_stops
 from test_catalog import sample
@@ -193,6 +195,43 @@ class DeliveryTests(unittest.TestCase):
         with self.assertRaisesRegex(delivery.ProviderError, "^MissingKey$"):
             delivery.prepare(folder, "")
         self.assertFalse(folder.exists())
+
+    def run_collect(self, replies, *, primary=True):
+        folder = self.root / "new"
+        output = self.root / "outputs"
+        output.write_text("")
+        args = ["delivery.py", "collect", str(folder)]
+        if primary:
+            args.append("--allow-runner-retry")
+        env = {"TAGO_SERVICE_KEY": "secret", "GITHUB_OUTPUT": str(output)}
+        client = tago.Client("secret", clock=lambda: 0, sleep=lambda _: None)
+        with (patch.dict(os.environ, env, clear=True), patch("sys.argv", args),
+              patch("delivery.Client", return_value=client),
+              patch.object(client, "send", side_effect=replies)):
+            delivery.main()
+        return output.read_text(), folder.exists(), client.requests
+
+    def test_only_first_runner_can_hand_off_an_unreachable_catalog(self):
+        failures = [TimeoutError("private URL")] * 5
+        self.assertEqual(self.run_collect(failures), ("retry=true\n", False, 5))
+        with self.assertRaisesRegex(tago.ProviderError, "^TimeoutRequest$"):
+            self.run_collect(failures, primary=False)
+        self.assertEqual((self.root / "outputs").read_text(), "")
+        self.assertFalse((self.root / "new").exists())
+
+    def test_no_handoff_after_http_response_or_mid_collection(self):
+        network = OSError("secret")
+        quota = (429, "10", None)
+        roster = (200, None, {"header": {"resultCode": "00"}, "body": {
+            "pageNo": 1, "numOfRows": 300, "totalCount": 1,
+            "items": {"item": {"routeid": "PHB1", "routeno": "1"}}}})
+        for replies in ([quota] * 3, [(401, None, None)], [tago.ssl.SSLError("private")],
+                        [quota] + [network] * 4, [roster] + [network] * 5):
+            with self.subTest(first=type(replies[0]).__name__):
+                with self.assertRaises(tago.ProviderError):
+                    self.run_collect(replies)
+                self.assertEqual((self.root / "outputs").read_text(), "")
+                self.assertFalse((self.root / "new").exists())
 
     def test_bad_candidate_never_published(self):
         (self.folder / ASSET).write_bytes(b"bad")

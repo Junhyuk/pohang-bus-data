@@ -2,6 +2,7 @@
 
 import json
 import re
+import socket
 import ssl
 import time
 from datetime import timezone
@@ -22,6 +23,10 @@ TRANSIENT_WAITS = (2, 8, 25, 60)
 
 class ProviderError(Exception):
     """Only fixed, non-sensitive error codes are allowed."""
+
+
+class CatalogUnreachable(ProviderError):
+    """All attempts to fetch the first route page failed in transport."""
 
 
 def retry_after(value, now):
@@ -58,9 +63,11 @@ class Client:
         query = urlencode(dict(params, cityCode=CITY_CODE, _type="json", serviceKey=self.key))
         path = "/1613000/BusRouteInfoInqireService/" + endpoint + "?" + query
         self.connection.request("GET", path, headers={"Accept": "application/json"})
+        self.stage = "Headers"
         with self.connection.getresponse() as response:
             if response.status != 200:
                 return response.status, response.getheader("Retry-After"), None
+            self.stage = "Body"
             payload = response.read(8_000_001)
         if len(payload) > 8_000_000:
             raise ProviderError("Oversize")
@@ -73,17 +80,25 @@ class Client:
         return 200, None, obj.get("response")
 
     def __call__(self, endpoint, **params):
+        # Never restart a partial collection or retry an upstream rejection elsewhere.
+        unreachable = self.requests == 0 and endpoint == ROUTES and params.get("pageNo") == 1
         for attempt in range(5):
             self.sleep(max(0, self.ready - self.clock()))
             self.ready = self.clock() + 0.5
             self.requests += 1
+            self.stage = "Request"
             try:
                 status, retry, response = self.send(endpoint, params)
             except ssl.SSLError:
                 raise ProviderError("TLS") from None
+            except TimeoutError:
+                reason, waits = "Timeout" + self.stage, TRANSIENT_WAITS
+            except socket.gaierror:
+                reason, waits = "DNS", TRANSIENT_WAITS
             except (OSError, HTTPException):
                 reason, waits = "Network", TRANSIENT_WAITS
             else:
+                unreachable = False
                 if status == 429:
                     delay = retry_after(retry, time.time())
                     if delay > 60:
@@ -110,6 +125,8 @@ class Client:
                         raise ProviderError("TAGORejected")
             self.close()
             if attempt >= len(waits) or self.retries >= MAX_RETRIES:
+                if unreachable:
+                    raise CatalogUnreachable(reason)
                 raise ProviderError(reason)
             self.retries += 1
             self.ready = self.clock() + waits[attempt]

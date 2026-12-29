@@ -119,6 +119,22 @@ class ProviderTests(unittest.TestCase):
             self.assertEqual((client.requests, client.retries), (attempts, used + attempts - 1))
 
     @patch("tago.HTTPSConnection")
+    def test_timeouts_identify_stage_without_private_details(self, connection):
+        for stage in ("Request", "Headers", "Body"):
+            with self.subTest(stage=stage):
+                connection.reset_mock(return_value=True)
+                conn = connection.return_value
+                response = conn.getresponse.return_value.__enter__.return_value
+                response.status = 200
+                method = {"Request": conn.request, "Headers": conn.getresponse,
+                          "Body": response.read}[stage]
+                method.side_effect = TimeoutError("private request URL")
+                client = tago.Client("secret", clock=lambda: 0, sleep=lambda _: None)
+                with self.assertRaisesRegex(tago.ProviderError, "^Timeout" + stage + "$"):
+                    client(tago.STOPS, routeId="PHB1")
+                self.assertEqual((client.requests, client.retries), (5, 4))
+
+    @patch("tago.HTTPSConnection")
     def test_tago_scope_and_redaction(self, connection):
         response = connection.return_value.getresponse.return_value.__enter__.return_value
         response.status = 200
