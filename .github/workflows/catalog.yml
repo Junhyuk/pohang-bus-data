@@ -45,7 +45,7 @@ jobs:
   smoke_retry:
     needs: verify
     if: inputs.mode == 'smoke' && needs.verify.outputs.retry == 'true'
-    runs-on: macos-15-intel
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
       contents: read
@@ -88,7 +88,7 @@ jobs:
   publish_retry:
     needs: publish
     if: needs.publish.outputs.retry == 'true'
-    runs-on: macos-15-intel
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
       contents: write
