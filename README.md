@@ -42,7 +42,7 @@
 
 ## 운영
 
-[Actions](https://github.com/Junhyuk/pohang-bus-data/actions/workflows/catalog.yml)에서 매주 화요일·금요일 15시 KST에 수집과 검증을 예약합니다. 실제 실행 시각은 GitHub Actions 대기열에 따라 달라질 수 있습니다. 저장소의 Actions secret `TAGO_SERVICE_KEY`에 공공데이터포털의 디코딩 인증키를 설정합니다. 키가 없으면 예약 및 수동 실데이터 수집 작업은 `MissingKey`로 실패합니다.
+[Actions](https://github.com/Junhyuk/pohang-bus-data/actions/workflows/catalog.yml)에서 매주 화요일 15시 7분 KST에 한 번 수집과 검증을 예약합니다. 실제 실행 시각은 GitHub Actions 대기열에 따라 달라질 수 있습니다. 저장소의 Actions secret `TAGO_SERVICE_KEY`에 공공데이터포털의 디코딩 인증키를 설정합니다. 키가 없으면 예약 및 수동 실데이터 수집 작업은 `MissingKey`로 실패합니다.
 
 | 수동 실행 모드 | 동작 |
 | --- | --- |

@@ -1,7 +1,7 @@
 name: Pohang static catalog
 "on":
   schedule:
-    - cron: '0 6 * * 2,5' # Tuesday and Friday, 15:00 KST
+    - cron: '7 6 * * 2' # Tuesday 15:07 KST
   workflow_dispatch:
     inputs:
       mode:
